@@ -16,7 +16,8 @@ const __dirname = path.dirname(__filename);
 
 // import routers
 import routerRegis from "./router/registrasi.js";
-import routerLogin from "./router/login.js"; // <-- 1. TAMBAHKAN IMPORT LOGIN
+import routerLogin from "./router/login.js";
+import routerUser from "./router/user.js"; // <-- 1. IMPORT ROUTER USER
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // routes
 app.use("/register", routerRegis);
-app.use("/login", routerLogin); // <-- 2. TAMBAHKAN ROUTE LOGIN
+app.use("/login", routerLogin);
+app.use("/user", routerUser); // <-- 2. TAMBAHKAN DAFTAR ROUTE USER
 
 export default app;
