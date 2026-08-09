@@ -1,30 +1,29 @@
-// app.js
 import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
-import axios from "axios";
 
-// load env
+// Load environment variables
 dotenv.config();
 
-// helper untuk path dirname
+// Helper untuk path dirname (ES Module)
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// import routers
+// Import Routers
 import routerRegis from "./router/registrasi.js";
 import routerLogin from "./router/login.js";
-import routerUser from "./router/user.js"; // <-- 1. IMPORT ROUTER USER
-
+import routerUser from "./router/user.js";
+import routerRelawanStatus from "./router/Status_R.js";
+import routerAgora from "./router/agora.js";
 const app = express();
 
-// static asset
+// Serve Static Assets
 app.use("/asset", express.static(path.join(__dirname, "asset")));
 
-// cors
+// CORS Configuration
 app.use(
   cors({
     origin: [
@@ -33,21 +32,23 @@ app.use(
       process.env.DOMAIN_3,
       process.env.DOMAIN_4,
       process.env.DOMAIN_5,
-    ].filter(Boolean), // biar gak masuk undefined
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    ].filter(Boolean), // Menyaring domain yang bernilai undefined
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
   }),
 );
 
-// middleware umum
+// Middleware Umum
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// routes
+// Registrasi Routes
 app.use("/register", routerRegis);
 app.use("/login", routerLogin);
-app.use("/user", routerUser); // <-- 2. TAMBAHKAN DAFTAR ROUTE USER
+app.use("/user", routerUser);
+app.use("/relawan", routerRelawanStatus);
+app.use("/agora", routerAgora);
 
 export default app;
