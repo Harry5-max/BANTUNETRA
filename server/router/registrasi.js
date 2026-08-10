@@ -2,7 +2,9 @@
 import express from "express";
 import bcrypt from "bcrypt";
 import { v4 as uuidv4 } from "uuid";
-import { client } from "../config/connection.js"; // <-- Pakai client
+import { eq } from "drizzle-orm";
+import { db } from "../config/connection.js";
+import { users } from "../db/schema.js";
 
 const router = express.Router();
 
@@ -25,13 +27,13 @@ router.post("/register", async (req, res) => {
       });
     }
 
-    // Cek duplikasi nomor telepon menggunakan client.query
-    const checkPhone = await client.query(
-      "SELECT id FROM users WHERE phone = $1",
-      [phone],
-    );
+    // Cek duplikasi nomor telepon menggunakan Drizzle ORM
+    const checkPhone = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.phone, phone));
 
-    if (checkPhone.rows.length > 0) {
+    if (checkPhone.length > 0) {
       return res.status(409).json({
         success: false,
         message: "Nomor telepon sudah terdaftar.",
@@ -42,21 +44,30 @@ router.post("/register", async (req, res) => {
     const passwordHash = await bcrypt.hash(password, saltRounds);
     const userId = uuidv4();
 
-    // Query INSERT dengan kolom 'password' (bukan password_hash)
-    const queryText = `
-      INSERT INTO users (id, name, phone, password, role, is_online)
-      VALUES ($1, $2, $3, $4, $5, $6)
-      RETURNING id, name, phone, role, is_online, created_at;
-    `;
-
-    const values = [userId, name, phone, passwordHash, upperRole, false];
-
-    const result = await client.query(queryText, values);
+    // Query INSERT dengan Drizzle ORM
+    const [newUser] = await db
+      .insert(users)
+      .values({
+        id: userId,
+        name,
+        phone,
+        password: passwordHash,
+        role: upperRole,
+        is_online: false,
+      })
+      .returning({
+        id: users.id,
+        name: users.name,
+        phone: users.phone,
+        role: users.role,
+        is_online: users.is_online,
+        created_at: users.created_at,
+      });
 
     return res.status(201).json({
       success: true,
       message: "Pendaftaran berhasil.",
-      data: result.rows[0],
+      data: newUser,
     });
   } catch (error) {
     console.error("Registration Error:", error);

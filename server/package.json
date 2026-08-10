@@ -8,6 +8,7 @@
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.6.1",
+    "drizzle-orm": "^0.45.2",
     "express": "^4.21.2",
     "firebase-admin": "^14.2.0",
     "jsonwebtoken": "^9.0.2",
@@ -20,6 +21,12 @@
   },
   "scripts": {
     "dev": "nodemon server.js",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.10"
   }
 }

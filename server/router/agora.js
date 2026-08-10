@@ -16,10 +16,10 @@ router.get("/rtc-token", (req, res) => {
     const appId = process.env.AGORA_APP_ID;
     const appCertificate = process.env.AGORA_APP_CERTIFICATE;
 
-    if (!appId || !appCertificate) {
-      return res.status(500).json({
+    if (!appId || !appCertificate || appId === "your_agora_app_id") {
+      return res.status(400).json({
         error:
-          "Agora credentials (AGORA_APP_ID, AGORA_APP_CERTIFICATE) missing in server environment variables",
+          "Agora credentials (AGORA_APP_ID & AGORA_APP_CERTIFICATE) belum diatur di server/.env. Silakan isi terlebih dahulu dari console.agora.io.",
       });
     }
 

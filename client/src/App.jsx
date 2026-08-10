@@ -22,8 +22,9 @@ export default function App() {
   // 1. Join Video Call
   const handleJoin = async () => {
     try {
-      // Fetch dynamic RTC Token from Backend
-      const response = await fetch(`http://localhost:3000/agora/rtc-token?channelName=${encodeURIComponent(channelName)}`);
+      // Fetch dynamic RTC Token from Backend (Port 5000)
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const response = await fetch(`${API_URL}/agora/rtc-token?channelName=${encodeURIComponent(channelName)}`);
       const data = await response.json();
 
       if (!response.ok) {

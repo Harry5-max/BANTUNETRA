@@ -1,26 +1,33 @@
 // config/connection.js
 import dotenv from "dotenv";
 import pg from "pg";
-const { Client } = pg;
+import { drizzle } from "drizzle-orm/node-postgres";
+import * as schema from "../db/schema.js";
+
+const { Pool } = pg;
 
 dotenv.config();
 
-const client = new Client({
+const pool = new Pool({
   user: process.env.DB_USER,
   password: process.env.DB_PASS,
   host: process.env.DB_HOST,
-  port: process.env.DB_PORT || 5432,
+  port: Number(process.env.DB_PORT) || 5432,
   database: process.env.DB_DATA,
 });
 
+const db = drizzle(pool, { schema });
+
 const connecttodb = async () => {
   try {
-    await client.connect();
+    const client = await pool.connect();
     const result = await client.query("SELECT NOW() as current_time");
-    console.log(`Connected to the database: ${result.rows[0].current_time}`);
+    client.release();
+    console.log(`Connected to the database via Drizzle: ${result.rows[0].current_time}`);
   } catch (error) {
     console.error("Database connection error:", error);
   }
 };
 
-export { client, connecttodb };
+export { db, pool as client, connecttodb };
+

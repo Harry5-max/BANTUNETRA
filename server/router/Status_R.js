@@ -3,7 +3,9 @@ import {
   authenticateToken,
   authorizeRoles,
 } from "../middleware/authMiddleware.js";
-import { client } from "../config/connection.js";
+import { eq, and, sql } from "drizzle-orm";
+import { db } from "../config/connection.js";
+import { users } from "../db/schema.js";
 
 const router = express.Router();
 
@@ -24,16 +26,17 @@ router.patch(
         });
       }
 
-      const query = `
-        UPDATE users 
-        SET is_online = $1, updated_at = NOW() 
-        WHERE id = $2 AND role = 'RELAWAN'
-        RETURNING id, name, is_online;
-      `;
+      const result = await db
+        .update(users)
+        .set({ is_online, updated_at: new Date() })
+        .where(and(eq(users.id, userId), eq(users.role, "RELAWAN")))
+        .returning({
+          id: users.id,
+          name: users.name,
+          is_online: users.is_online,
+        });
 
-      const result = await client.query(query, [is_online, userId]);
-
-      if (result.rowCount === 0) {
+      if (result.length === 0) {
         return res.status(404).json({
           success: false,
           message: "User relawan tidak ditemukan.",
@@ -43,7 +46,7 @@ router.patch(
       return res.status(200).json({
         success: true,
         message: `Status relawan berhasil diperbarui menjadi ${is_online ? "Online" : "Offline"}.`,
-        data: result.rows[0],
+        data: result[0],
       });
     } catch (error) {
       console.error("Error updating status:", error);
@@ -58,19 +61,23 @@ router.patch(
 // 2. GET /relawan/online - Melihat daftar relawan yang sedang online
 router.get("/online", authenticateToken, async (req, res) => {
   try {
-    const query = `
-      SELECT id, name, phone, is_online 
-      FROM users 
-      WHERE UPPER(role) = 'RELAWAN' AND is_online = true;
-    `;
-
-    const result = await client.query(query);
+    const onlineRelawan = await db
+      .select({
+        id: users.id,
+        name: users.name,
+        phone: users.phone,
+        is_online: users.is_online,
+      })
+      .from(users)
+      .where(
+        and(sql`UPPER(${users.role}) = 'RELAWAN'`, eq(users.is_online, true)),
+      );
 
     return res.status(200).json({
       success: true,
       message: "Berhasil mengambil daftar relawan online.",
-      count: result.rows.length,
-      data: result.rows,
+      count: onlineRelawan.length,
+      data: onlineRelawan,
     });
   } catch (error) {
     console.error("Error get online relawan:", error);

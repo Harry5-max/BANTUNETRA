@@ -1,7 +1,9 @@
 import express from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { client } from "../config/connection.js";
+import { eq, sql } from "drizzle-orm";
+import { db } from "../config/connection.js";
+import { users } from "../db/schema.js";
 
 const router = express.Router();
 
@@ -17,20 +19,20 @@ router.post("/", async (req, res) => {
       });
     }
 
-    // 2. Cari user berdasarkan nama (gunakan ILIKE jika ingin case-insensitive)
-    const result = await client.query(
-      "SELECT * FROM users WHERE LOWER(name) = LOWER($1)",
-      [name.trim()],
-    );
+    // 2. Cari user berdasarkan nama (case-insensitive) menggunakan Drizzle ORM
+    const userList = await db
+      .select()
+      .from(users)
+      .where(sql`LOWER(${users.name}) = LOWER(${name.trim()})`);
 
-    if (result.rows.length === 0) {
+    if (userList.length === 0) {
       return res.status(404).json({
         success: false,
         message: "Nama atau password salah.",
       });
     }
 
-    const user = result.rows[0];
+    const user = userList[0];
 
     // 3. Verifikasi Password dengan bcrypt
     const isMatch = await bcrypt.compare(password, user.password);
@@ -56,10 +58,11 @@ router.post("/", async (req, res) => {
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
-    // 6. Update status online user
-    await client.query("UPDATE users SET is_online = true WHERE id = $1", [
-      user.id,
-    ]);
+    // 6. Update status online user menggunakan Drizzle ORM
+    await db
+      .update(users)
+      .set({ is_online: true, updated_at: new Date() })
+      .where(eq(users.id, user.id));
 
     // 7. Respon Sukses
     return res.status(200).json({
