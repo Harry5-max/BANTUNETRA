@@ -46,8 +46,9 @@ export default function LoginPage() {
       // Redirect based on role
       if (data.user?.role === "TUNANETRA") navigate("/tunanetra");
       else if (data.user?.role === "RELAWAN") navigate("/relawan");
-    } catch {
-      setError("Tidak dapat terhubung ke server. Coba lagi.");
+    } catch (err) {
+      console.error("Login fetch error:", err);
+      setError(`Tidak dapat terhubung ke server (${API_URL || "same-origin"}). Pastikan server berjalan & VITE_API_URL di Vercel sudah benar.`);
     } finally {
       setLoading(false);
     }
