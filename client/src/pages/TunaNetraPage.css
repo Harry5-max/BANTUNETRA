@@ -1,0 +1,245 @@
+/* ─── TunaNetra Page (Ultra-Accessible UI/UX for Visually Impaired Users) ─── */
+
+.tn-page {
+  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #090D16;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* ─── Header ─── */
+.tn-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: #0F172A;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.tn-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tn-brand-icon { font-size: 2rem; }
+
+.tn-brand-name {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.tn-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tn-user-name {
+  font-size: 1.1rem;
+  color: #F8FAFC;
+  font-weight: 700;
+}
+
+.tn-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #DC2626;
+  border: 2px solid #F87171;
+  border-radius: 14px;
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+}
+
+.tn-logout-btn:hover {
+  background: #B91C1C;
+  transform: scale(1.05);
+}
+
+/* ─── Main Split (2 Massive 50% Touch Target Zones) ─── */
+.tn-split {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  position: relative;
+  gap: 4px;
+}
+
+/* ─── Massive Accessible Panels ─── */
+.tn-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  padding: 40px 24px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  user-select: none;
+}
+
+.tn-panel:focus-visible {
+  outline: 6px solid #F59E0B;
+  outline-offset: -6px;
+  z-index: 10;
+}
+
+/* High Contrast Panel Colors */
+.tn-panel-left {
+  background: linear-gradient(145deg, #059669 0%, #047857 100%);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.3);
+}
+
+.tn-panel-left:hover, .tn-panel-left:active {
+  background: linear-gradient(145deg, #10B981 0%, #059669 100%);
+  transform: scale(1.01);
+}
+
+.tn-panel-right {
+  background: linear-gradient(145deg, #2563EB 0%, #1D4ED8 100%);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.3);
+}
+
+.tn-panel-right:hover, .tn-panel-right:active {
+  background: linear-gradient(145deg, #3B82F6 0%, #2563EB 100%);
+  transform: scale(1.01);
+}
+
+.tn-panel-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.tn-giant-icon {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.tn-panel:hover .tn-giant-icon {
+  transform: scale(1.1);
+}
+
+.tn-giant-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.tn-giant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+  margin-top: 4px;
+}
+
+/* ─── Ultra-Large Action Button Inside Panel ─── */
+.tn-giant-btn {
+  width: 100%;
+  padding: 22px 32px;
+  border-radius: 20px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.25);
+  border: 3px solid #FFFFFF;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: all 0.2s ease;
+}
+
+.tn-panel:hover .tn-giant-btn {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── RESPONSIVE: Mobile Layout (Stacked Vertically 50% / 50%) ─── */
+@media (max-width: 768px) {
+  .tn-split {
+    flex-direction: column;
+  }
+
+  .tn-panel {
+    width: 100%;
+    flex: 1;
+    padding: 24px 16px;
+  }
+
+  .tn-giant-icon {
+    width: 90px;
+    height: 90px;
+    font-size: 2.8rem;
+  }
+
+  .tn-giant-title {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+  }
+
+  .tn-giant-btn {
+    padding: 16px 24px;
+    font-size: 1.25rem;
+  }
+
+  .tn-giant-badge {
+    font-size: 1rem;
+    padding: 8px 18px;
+  }
+
+  .tn-user-name {
+    display: none;
+  }
+}
